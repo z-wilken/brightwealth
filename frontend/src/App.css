@@ -1,34 +1,282 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* BrightWealth Custom Styles */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap');
+
+/* Root Variables for BrightWealth Color Palette */
+:root {
+  /* BrightWealth Color Palette */
+  --background: oklch(0.985 0.005 241.6619); /* Soft beige */
+  --foreground: oklch(0.35 0.02 260.6754);   /* Deep navy */
+  --card: oklch(0.99 0.002 241.6619);        /* Lighter beige */
+  --card-foreground: oklch(0.35 0.02 260.6754);
+  --popover: oklch(0.985 0.005 241.6619);
+  --popover-foreground: oklch(0.35 0.02 260.6754);
+  --primary: oklch(0.3732 0.0248 260.0989);  /* Deep blue */
+  --primary-foreground: oklch(0.985 0.005 241.6619);
+  --secondary: oklch(0.7156 0.0246 258.3684); /* Soft green */
+  --secondary-foreground: oklch(0.35 0.02 260.6754);
+  --muted: oklch(0.9674 0.0013 286.3752);    /* Light beige */
+  --muted-foreground: oklch(0.45 0.015 260.6754);
+  --accent: oklch(0.2143 0.0250 266.8233);   /* Dark navy */
+  --accent-foreground: oklch(0.985 0.005 241.6619);
+  --destructive: oklch(0.6 0.15 30);
+  --destructive-foreground: oklch(0.985 0.005 241.6619);
+  --border: oklch(0.92 0.008 260.6754);
+  --input: oklch(0.92 0.008 260.6754);
+  --ring: oklch(0.3732 0.0248 260.0989);
+  --radius: 1.5rem;
+  
+  /* Mood-based accent (can be dynamically changed) */
+  --mood-accent: oklch(0.3732 0.0248 260.0989);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Typography - Montserrat for body, Geist for headings */
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  font-weight: 300; /* Light weight for body text */
+  font-size: 16px;
+  line-height: 1.6;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Responsive typography */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
 }
 
-.App-link {
-    color: #61dafb;
+/* Headings with Geist-like styling */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; /* Bold for headings */
+  letter-spacing: 0.05em;
+  line-height: 1.2;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Captions with extra-light weight */
+.caption, .text-caption {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 200; /* Extra-light */
+  font-size: 0.875rem;
+}
+
+/* Quotes with mono styling */
+.quote, blockquote, code {
+  font-family: 'IBM Plex Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 768px) {
+  .quote, blockquote {
+    font-size: 1rem;
+  }
+}
+
+/* Remove default centering */
+.App {
+  /* DO NOT ADD text-align: center; */
+  min-height: 100vh;
+}
+
+/* Custom animations for BrightWealth */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Utility classes */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInFromRight 0.5s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Backdrop blur utilities */
+.backdrop-blur-sm {
+  backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-md {
+  backdrop-filter: blur(24px);
+}
+
+/* Glass morphism effects */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
+
+/* Focus rings for accessibility */
+*:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* Button hover effects */
+.btn-hover-scale:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+/* Ndebele pattern utilities */
+.ndebele-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='0.05'%3E%3Cpolygon points='0,0 10,0 10,10 0,10'/%3E%3Cpolygon points='10,10 20,10 20,20 10,20'/%3E%3Ccircle cx='5' cy='15' r='2'/%3E%3Ccircle cx='15' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* Container utilities */
+.container-1200 {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-1200 {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-1200 {
+    padding: 0 2rem;
+  }
+}
+
+/* South African cultural color accents */
+.sa-accent-1 { color: #FF6B35; } /* Warm orange */
+.sa-accent-2 { color: #2E8B57; } /* Sea green */
+.sa-accent-3 { color: #8B4513; } /* Saddle brown */
+.sa-accent-4 { color: #4682B4; } /* Steel blue */
+
+/* Responsive grid utilities */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
 }
