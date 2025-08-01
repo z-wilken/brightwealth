@@ -1,0 +1,16 @@
+{
+  "name": "brightwealth-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter ./apps/* --parallel dev",
+    "build": "pnpm --filter ./apps/* --parallel build",
+    "lint": "pnpm --filter ./apps/* --parallel lint"
+  },
+  "devDependencies": {
+    "pnpm": "^9.1.0",
+    "typescript": "^5",
+    "eslint": "^9",
+    "prettier": "^3.2.5"
+  },
+  "packageManager": "pnpm@9.1.0"
+}

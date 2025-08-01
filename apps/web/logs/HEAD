@@ -1,0 +1,5 @@
+0000000000000000000000000000000000000000 ff41cc8bbd9b8e0d376edb00128f8fe1ebb7c989 z-wilken <wilkenzander007@gmail.com> 1753962956 +0200	commit (initial): Initial commit from Create Next App
+ff41cc8bbd9b8e0d376edb00128f8fe1ebb7c989 34901d313a6262023b8be6271928a239a6b3ca6b z-wilken <wilkenzander007@gmail.com> 1753967912 +0200	commit: Initial commit
+34901d313a6262023b8be6271928a239a6b3ca6b 9a0ec181f57a6aa81e84c26a6fead51896f370ae z-wilken <wilkenzander007@gmail.com> 1753979897 +0200	commit: Push number 2
+9a0ec181f57a6aa81e84c26a6fead51896f370ae 9d2bd8f9b38669f236ec33f75c2a8a5909509b87 z-wilken <wilkenzander007@gmail.com> 1753979958 +0200	commit: Push number 3
+9d2bd8f9b38669f236ec33f75c2a8a5909509b87 047ba0346fabe93ab4929750f1f8e21a2a8de40d z-wilken <wilkenzander007@gmail.com> 1753981470 +0200	commit: Feature: Implemented Zod validation, refactored scripts, and started Plate.js integration. Fixed Cypress test issues.
