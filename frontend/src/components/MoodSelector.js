@@ -148,21 +148,24 @@ const MoodSelector = () => {
           </div>
           
           <div className="grid grid-cols-2 gap-2 mb-3">
-            {moods.map((mood) => (
-              <Button
-                key={mood.id}
-                variant={selectedMood?.id === mood.id ? "default" : "ghost"}
-                onClick={() => handleMoodSelect(mood)}
-                className={`flex flex-col items-center space-y-1 h-auto py-3 px-2 transition-all duration-300 hover:scale-105 ${
-                  selectedMood?.id === mood.id
-                    ? "bg-primary text-primary-foreground"
-                    : `${mood.bgColor} ${mood.color} hover:${mood.bgColor}`
-                }`}
-              >
-                {mood.icon}
-                <span className="text-xs font-medium">{mood.name}</span>
-              </Button>
-            ))}
+            {moods.map((mood) => {
+              const IconComponent = mood.icon;
+              return (
+                <Button
+                  key={mood.id}
+                  variant={selectedMood?.id === mood.id ? "default" : "ghost"}
+                  onClick={() => handleMoodSelect(mood)}
+                  className={`flex flex-col items-center space-y-1 h-auto py-3 px-2 transition-all duration-300 hover:scale-105 ${
+                    selectedMood?.id === mood.id
+                      ? "bg-primary text-primary-foreground"
+                      : `${mood.bgColor} ${mood.color} hover:${mood.bgColor}`
+                  }`}
+                >
+                  <IconComponent className="h-4 w-4" />
+                  <span className="text-xs font-medium">{mood.name}</span>
+                </Button>
+              );
+            })}
           </div>
           
           {selectedMood && (
