@@ -1,46 +1,55 @@
-/* BrightWealth Custom Styles */
+/* BrightWealth Custom Styles - Enhanced Version */
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap');
+/* Import Google Fonts - Montserrat and IBM Plex Mono */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap');
 
-/* Root Variables for BrightWealth Color Palette */
+/* Root Variables for BrightWealth Enhanced Color Palette */
 :root {
-  /* BrightWealth Color Palette */
-  --background: oklch(0.985 0.005 241.6619); /* Soft beige */
+  /* BrightWealth Enhanced Color Palette */
+  --background: oklch(0.987 0.003 241.6619); /* Warmer, more inviting beige */
   --foreground: oklch(0.35 0.02 260.6754);   /* Deep navy */
-  --card: oklch(0.99 0.002 241.6619);        /* Lighter beige */
+  --card: oklch(0.992 0.002 241.6619);        /* Lighter beige for cards */
   --card-foreground: oklch(0.35 0.02 260.6754);
-  --popover: oklch(0.985 0.005 241.6619);
+  --popover: oklch(0.987 0.003 241.6619);
   --popover-foreground: oklch(0.35 0.02 260.6754);
-  --primary: oklch(0.3732 0.0248 260.0989);  /* Deep blue */
-  --primary-foreground: oklch(0.985 0.005 241.6619);
-  --secondary: oklch(0.7156 0.0246 258.3684); /* Soft green */
+  --primary: oklch(0.36 0.025 260.0989);     /* Deeper primary blue for stronger action cues */
+  --primary-foreground: oklch(0.987 0.003 241.6619);
+  --secondary: oklch(0.7156 0.0246 258.3684); /* Soft green - can be adjusted by mood */
   --secondary-foreground: oklch(0.35 0.02 260.6754);
   --muted: oklch(0.9674 0.0013 286.3752);    /* Light beige */
   --muted-foreground: oklch(0.45 0.015 260.6754);
   --accent: oklch(0.2143 0.0250 266.8233);   /* Dark navy */
-  --accent-foreground: oklch(0.985 0.005 241.6619);
+  --accent-foreground: oklch(0.987 0.003 241.6619);
   --destructive: oklch(0.6 0.15 30);
-  --destructive-foreground: oklch(0.985 0.005 241.6619);
+  --destructive-foreground: oklch(0.987 0.003 241.6619);
   --border: oklch(0.92 0.008 260.6754);
   --input: oklch(0.92 0.008 260.6754);
-  --ring: oklch(0.3732 0.0248 260.0989);
-  --radius: 1.5rem;
+  --ring: oklch(0.36 0.025 260.0989);
+  --radius: 1.75rem; /* Increased for softer, more welcoming look */
   
-  /* Mood-based accent (can be dynamically changed) */
-  --mood-accent: oklch(0.3732 0.0248 260.0989);
+  /* Mood-based accent colors */
+  --mood-accent: oklch(0.36 0.025 260.0989);
+  --mood-calm: oklch(0.7156 0.0246 258.3684);
+  --mood-focused: oklch(0.36 0.025 260.0989);
+  --mood-energetic: oklch(0.2143 0.0250 266.8233);
+  --mood-optimistic: oklch(0.7156 0.0246 258.3684);
+  
+  /* Enhanced spacing */
+  --spacing-section: 36px;
+  --spacing-element: 18px;
 }
 
-/* Typography - Montserrat for body, Geist for headings */
+/* Typography - Enhanced with proper weights and spacing */
 body {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
-  font-weight: 300; /* Light weight for body text */
+  font-weight: 300; /* Montserrat Light 300 */
   font-size: 16px;
   line-height: 1.6;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0.01em;
 }
 
 /* Responsive typography */
@@ -50,23 +59,40 @@ body {
   }
 }
 
-/* Headings with Geist-like styling */
+/* Headings with Geist-like styling and cultural warmth */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Montserrat', sans-serif;
-  font-weight: 700; /* Bold for headings */
+  font-weight: 700; /* Geist Bold 700 equivalent */
   letter-spacing: 0.05em;
   line-height: 1.2;
 }
 
 h1 {
-  font-size: 3rem;
+  font-size: 3rem; /* 48px */
   font-weight: 700;
+}
+
+h1::after {
+  content: " ᜧ"; /* Subtle Xhosa-inspired glyph for cultural warmth */
+  opacity: 0.6;
+  font-size: 0.8em;
+  margin-left: 0.5rem;
 }
 
 @media (max-width: 768px) {
   h1 {
-    font-size: 2rem;
+    font-size: 2rem; /* 32px mobile */
   }
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.875rem;
+  font-weight: 600;
 }
 
 /* Captions with extra-light weight */
@@ -76,8 +102,8 @@ h1 {
   font-size: 0.875rem;
 }
 
-/* Quotes with mono styling */
-.quote, blockquote, code {
+/* Quotes and code with IBM Plex Mono */
+.quote, blockquote, code, .mono {
   font-family: 'IBM Plex Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
   font-size: 0.875rem;
 }
@@ -88,13 +114,23 @@ h1 {
   }
 }
 
+/* Enhanced disclaimer styling */
+.disclaimer {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 200;
+  font-size: 14px;
+  color: hsl(var(--foreground) / 0.6);
+  text-align: center;
+  margin-top: var(--spacing-element);
+  font-style: italic;
+}
+
 /* Remove default centering */
 .App {
-  /* DO NOT ADD text-align: center; */
   min-height: 100vh;
 }
 
-/* Custom animations for BrightWealth */
+/* Enhanced animations for BrightWealth */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -126,7 +162,29 @@ h1 {
   }
 }
 
-/* Utility classes */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Enhanced utility classes */
 .animate-fade-in {
   animation: fadeIn 1s ease-in-out;
 }
@@ -137,6 +195,14 @@ h1 {
 
 .animate-pulse-slow {
   animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-particle-float {
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.3s ease-out;
 }
 
 /* Line clamp utilities */
@@ -154,7 +220,7 @@ h1 {
   overflow: hidden;
 }
 
-/* Backdrop blur utilities */
+/* Enhanced backdrop blur utilities */
 .backdrop-blur-sm {
   backdrop-filter: blur(12px);
 }
@@ -163,14 +229,36 @@ h1 {
   backdrop-filter: blur(24px);
 }
 
-/* Glass morphism effects */
+/* Enhanced glass morphism effects */
 .glass {
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Custom scrollbar */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced button styles */
+.btn-enhanced {
+  border-radius: var(--radius);
+  box-shadow: 0px 6px 10px -1px hsl(0 0% 10.1961% / 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-enhanced:hover {
+  transform: scale(1.07);
+}
+
+.btn-enhanced:focus-visible {
+  outline: 3px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Enhanced custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -188,22 +276,118 @@ h1 {
   background: hsl(var(--accent));
 }
 
-/* Focus rings for accessibility */
+/* Enhanced focus rings for accessibility */
 *:focus-visible {
-  outline: 2px solid hsl(var(--primary));
+  outline: 3px solid hsl(var(--primary));
   outline-offset: 2px;
   border-radius: var(--radius);
 }
 
-/* Button hover effects */
-.btn-hover-scale:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease;
+/* South African cultural color accents */
+.sa-accent-1 { color: #FF6B35; } /* Warm orange */
+.sa-accent-2 { color: #2E8B57; } /* Sea green */
+.sa-accent-3 { color: #8B4513; } /* Saddle brown */
+.sa-accent-4 { color: #4682B4; } /* Steel blue */
+
+/* Enhanced mood-based color utilities */
+.mood-calm {
+  color: hsl(var(--mood-calm));
 }
 
-/* Ndebele pattern utilities */
-.ndebele-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='0.05'%3E%3Cpolygon points='0,0 10,0 10,10 0,10'/%3E%3Cpolygon points='10,10 20,10 20,20 10,20'/%3E%3Ccircle cx='5' cy='15' r='2'/%3E%3Ccircle cx='15' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E");
+.mood-focused {
+  color: hsl(var(--mood-focused));
+}
+
+.mood-energetic {
+  color: hsl(var(--mood-energetic));
+}
+
+.mood-optimistic {
+  color: hsl(var(--mood-optimistic));
+}
+
+/* Enhanced spacing utilities */
+.section-padding {
+  padding: var(--spacing-section);
+}
+
+.element-gap {
+  gap: var(--spacing-element);
+}
+
+/* Enhanced responsive grid utilities */
+.grid-responsive {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-element);
+}
+
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-responsive-3 {
+    grid-template-columns: repeat(3, 1fr); /* 3-column for better readability */
+  }
+  
+  .grid-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Enhanced progress bar styling */
+.progress-enhanced {
+  background: hsl(var(--muted));
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-enhanced::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+  border-radius: var(--radius);
+  transition: width 0.5s ease;
+}
+
+/* Enhanced card hover effects */
+.card-enhanced {
+  transition: all 0.3s ease;
+  border-radius: var(--radius);
+  background: hsl(var(--card) / 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid hsl(var(--border) / 0.2);
+}
+
+.card-enhanced:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+}
+
+/* Enhanced notification styles */
+.notification {
+  background: hsl(var(--secondary) / 0.9);
+  color: hsl(var(--secondary-foreground));
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  animation: slideInFromRight 0.3s ease-out;
+  backdrop-filter: blur(16px);
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
 }
 
 /* Selection styling */
@@ -212,7 +396,7 @@ h1 {
   color: hsl(var(--foreground));
 }
 
-/* Container utilities */
+/* Enhanced container utilities */
 .container-1200 {
   max-width: 1200px;
   margin: 0 auto;
@@ -231,38 +415,9 @@ h1 {
   }
 }
 
-/* South African cultural color accents */
-.sa-accent-1 { color: #FF6B35; } /* Warm orange */
-.sa-accent-2 { color: #2E8B57; } /* Sea green */
-.sa-accent-3 { color: #8B4513; } /* Saddle brown */
-.sa-accent-4 { color: #4682B4; } /* Steel blue */
-
-/* Responsive grid utilities */
-.grid-responsive {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-@media (min-width: 768px) {
-  .grid-responsive {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .grid-responsive {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-/* Performance optimizations */
-.will-change-transform {
-  will-change: transform;
-}
-
-.will-change-opacity {
-  will-change: opacity;
+/* Ndebele pattern utilities */
+.ndebele-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23000' fill-opacity='0.05'%3E%3Cpolygon points='0,0 10,0 10,10 0,10'/%3E%3Cpolygon points='10,10 20,10 20,20 10,20'/%3E%3Ccircle cx='5' cy='15' r='2'/%3E%3Ccircle cx='15' cy='5' r='2'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Print styles */
