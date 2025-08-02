@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { Smile, Zap, Heart, Target, X, RotateCcw } from "lucide-react";
@@ -12,7 +12,7 @@ const MoodSelector = () => {
     {
       id: "calm",
       name: "Calm",
-      icon: <Heart className="h-4 w-4" />,
+      icon: Heart,
       color: "text-secondary",
       bgColor: "bg-secondary/10",
       description: "Find peace in your financial journey",
@@ -21,7 +21,7 @@ const MoodSelector = () => {
     {
       id: "focused",
       name: "Focused",
-      icon: <Target className="h-4 w-4" />,
+      icon: Target,
       color: "text-primary",
       bgColor: "bg-primary/10",
       description: "Ready to tackle your goals",
@@ -30,7 +30,7 @@ const MoodSelector = () => {
     {
       id: "energetic",
       name: "Energetic",
-      icon: <Zap className="h-4 w-4" />,
+      icon: Zap,
       color: "text-accent",
       bgColor: "bg-accent/10",
       description: "Embrace the excitement of growth",
@@ -39,7 +39,7 @@ const MoodSelector = () => {
     {
       id: "optimistic",
       name: "Optimistic",
-      icon: <Smile className="h-4 w-4" />,
+      icon: Smile,
       color: "text-secondary",
       bgColor: "bg-secondary/10",
       description: "Bright future ahead",
@@ -47,53 +47,86 @@ const MoodSelector = () => {
     }
   ];
 
-  const handleMoodSelect = (mood) => {
+  const applyMoodStyles = useCallback((mood) => {
+    if (typeof document !== 'undefined') {
+      const root = document.documentElement;
+      root.style.transition = 'all 0.3s ease';
+      root.style.setProperty('--mood-accent', mood.cssVar);
+      root.style.setProperty('--secondary', mood.cssVar);
+    }
+  }, []);
+
+  const handleMoodSelect = useCallback((mood) => {
     setSelectedMood(mood);
-    
-    // Apply mood-based color adjustments with smooth transition
-    const root = document.documentElement;
-    root.style.transition = 'all 0.3s ease';
-    root.style.setProperty('--mood-accent', mood.cssVar);
-    root.style.setProperty('--secondary', mood.cssVar);
+    applyMoodStyles(mood);
     
     // Save mood preference in localStorage
-    localStorage.setItem('brightwealth-mood', JSON.stringify(mood));
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.setItem('brightwealth-mood', JSON.stringify({
+          id: mood.id,
+          name: mood.name,
+          cssVar: mood.cssVar
+        }));
+      } catch (error) {
+        console.warn('Failed to save mood preference:', error);
+      }
+    }
     
     // Show notification
     setShowNotification(true);
-    setTimeout(() => setShowNotification(false), 2000);
+    const notificationTimer = setTimeout(() => setShowNotification(false), 2000);
     
     // Auto-hide after selection
-    setTimeout(() => setIsVisible(false), 3000);
-  };
+    const hideTimer = setTimeout(() => setIsVisible(false), 3000);
+    
+    return () => {
+      clearTimeout(notificationTimer);
+      clearTimeout(hideTimer);
+    };
+  }, [applyMoodStyles]);
 
-  const resetMood = () => {
-    const root = document.documentElement;
-    root.style.setProperty('--mood-accent', 'oklch(0.36 0.025 260.0989)');
-    root.style.setProperty('--secondary', 'oklch(0.7156 0.0246 258.3684)');
-    localStorage.removeItem('brightwealth-mood');
+  const resetMood = useCallback(() => {
+    if (typeof document !== 'undefined') {
+      const root = document.documentElement;
+      root.style.setProperty('--mood-accent', 'oklch(0.36 0.025 260.0989)');
+      root.style.setProperty('--secondary', 'oklch(0.7156 0.0246 258.3684)');
+    }
+    
+    if (typeof localStorage !== 'undefined') {
+      try {
+        localStorage.removeItem('brightwealth-mood');
+      } catch (error) {
+        console.warn('Failed to remove mood preference:', error);
+      }
+    }
+    
     setSelectedMood(null);
     
     // Show notification
     setShowNotification(true);
     setTimeout(() => setShowNotification(false), 2000);
-  };
+  }, []);
 
-  const closeMoodSelector = () => {
+  const closeMoodSelector = useCallback(() => {
     setIsVisible(false);
-  };
+  }, []);
 
   // Load saved mood on component mount
   useEffect(() => {
-    const savedMood = localStorage.getItem('brightwealth-mood');
-    if (savedMood) {
-      const mood = JSON.parse(savedMood);
-      setSelectedMood(mood);
-      const root = document.documentElement;
-      root.style.setProperty('--mood-accent', mood.cssVar);
-      root.style.setProperty('--secondary', mood.cssVar);
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const savedMood = localStorage.getItem('brightwealth-mood');
+        if (savedMood) {
+          const mood = JSON.parse(savedMood);
+          setSelectedMood(mood);
+          applyMoodStyles(mood);
+        }
+      } catch (error) {
+        console.warn('Failed to load mood preference:', error);
+      }
     }
-  }, []);
+  }, [applyMoodStyles]);
 
   if (!isVisible) return null;
 
